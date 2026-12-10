@@ -10,7 +10,7 @@ parameter LOGO_SIZE = 128;  // Size of the logo in pixels
 parameter DISPLAY_WIDTH = 640;  // VGA display width
 parameter DISPLAY_HEIGHT = 480;  // VGA display height
 
-`define COLOR_PINK 6'b110011
+`define COLOR_PINK 3'd1
 
 module tt_um_vga_example (
     input  wire [7:0] ui_in,    // Dedicated inputs
