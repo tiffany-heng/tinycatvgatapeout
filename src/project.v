@@ -6,10 +6,6 @@
 
 `default_nettype none
 
-parameter LOGO_SIZE = 128;  // Size of the logo in pixels
-parameter DISPLAY_WIDTH = 640;  // VGA display width
-parameter DISPLAY_HEIGHT = 480;  // VGA display height
-
 `define COLOR_PINK 3'd1
 
 module tt_um_vga_example (
@@ -22,6 +18,10 @@ module tt_um_vga_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+
+  localparam LOGO_SIZE = 128;  // Displayed logo size in pixels
+  localparam DISPLAY_WIDTH = 640;
+  localparam DISPLAY_HEIGHT = 480;
 
   // VGA signals
   wire hsync;
@@ -73,8 +73,8 @@ module tt_um_vga_example (
   wire logo_pixels = cfg_tile || (x[9:7] == 0 && y[9:7] == 0);
 
   bitmap_rom rom1 (
-      .x(x[6:0]),
-      .y(y[6:0]),
+      .x(x[6:1]),
+      .y(y[6:1]),
       .pixel(pixel_value)
   );
 
@@ -109,6 +109,7 @@ module tt_um_vga_example (
       dir_y <= 0;
       dir_x <= 1;
       color_index <= 0;
+      prev_y <= 0;
     end else begin
       prev_y <= pix_y;
       if (pix_y == 0 && prev_y != pix_y) begin
