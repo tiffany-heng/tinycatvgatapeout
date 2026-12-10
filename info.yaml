@@ -1,7 +1,7 @@
 
 # Tiny Tapeout project information
 project:
-  title:        "mobile cat"      # Project title
+  title:        "mobilevgacat"      # Project title
   author:       "tiffany"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "a cat bouncing around a vga screen, dvd-like"      # One line description of what your project does
